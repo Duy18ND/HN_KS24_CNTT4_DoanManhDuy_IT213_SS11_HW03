@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Định nghĩa Appender xuất log ra Console -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <!-- 
+               Giải thích Pattern:
+               %d{yyyy-MM-dd HH:mm:ss.SSS}: Thời gian chính xác đến mili-giây
+               [%thread]: Tên của Thread xử lý (rất quan trọng để theo dõi luồng)
+               %-5level: Level log (INFO, DEBUG, ERROR...) cố định 5 ký tự
+               [%X{trace_id:-NO_TRACE}]: Trích xuất giá trị trace_id từ MDC. Nếu không có, mặc định là NO_TRACE
+               %logger{36}: Tên class sinh ra log (giới hạn 36 ký tự)
+               %msg%n: Nội dung log và ký tự xuống dòng
+            -->
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{trace_id:-NO_TRACE}] %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Áp dụng appender CONSOLE cho mức độ log từ INFO trở lên -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE" />
+    </root>
+
+</configuration>
